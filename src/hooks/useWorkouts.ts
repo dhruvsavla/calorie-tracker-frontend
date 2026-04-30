@@ -22,7 +22,11 @@ export function useCreateWorkout() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (body: Partial<WorkoutLog>) =>
-      api.post('/api/workouts', { ...body, local_date: format(new Date(), 'yyyy-MM-dd') }).then((r) => r.data),
+      api.post('/api/workouts', {
+        ...body,
+        local_date: format(new Date(), 'yyyy-MM-dd'),
+        tz_offset: new Date().getTimezoneOffset(),
+      }).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['workouts'] })
       qc.invalidateQueries({ queryKey: ['daily-stats'] })

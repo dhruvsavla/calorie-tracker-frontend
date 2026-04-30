@@ -29,7 +29,11 @@ export function useCreateMeal() {
   const qc = useQueryClient()
   return useMutation({
     mutationFn: (body: Partial<MealLog>) =>
-      api.post('/api/meals', { ...body, local_date: format(new Date(), 'yyyy-MM-dd') }).then((r) => r.data),
+      api.post('/api/meals', {
+        ...body,
+        local_date: format(new Date(), 'yyyy-MM-dd'),
+        tz_offset: new Date().getTimezoneOffset(),
+      }).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['meals'] })
       qc.invalidateQueries({ queryKey: ['daily-stats'] })
