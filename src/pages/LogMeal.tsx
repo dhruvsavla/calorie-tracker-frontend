@@ -97,7 +97,7 @@ export function LogMeal() {
       {/* Meal type selector */}
       <div className="glass-card p-4">
         <p className="label mb-3">Meal type</p>
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {MEAL_TYPES.map((type) => (
             <motion.button
               key={type}

@@ -93,7 +93,7 @@ export function Profile() {
           <motion.div key="profile" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
             <GlassCard className="p-6">
               <form onSubmit={handleProfileSave} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="label">Full Name</label>
                     <input {...profileForm.register('full_name')} className="input-field" />
@@ -199,7 +199,7 @@ export function Profile() {
             <GlassCard className="p-6">
               <h3 className="font-semibold text-text-primary mb-1">Current Targets</h3>
               <p className="text-text-muted text-sm mb-4">These were calculated based on your stats and goal. Recalculate after updating your stats.</p>
-              <div className="grid grid-cols-2 gap-3 mb-5">
+              <div className="grid grid-cols-2 sm:grid-cols-2 gap-3 mb-5">
                 {[
                   { label: 'Daily Calories', value: user?.daily_calorie_target, suffix: ' kcal', color: 'text-secondary' },
                   { label: 'Protein', value: user?.daily_protein_target_g, suffix: 'g', color: 'text-primary' },

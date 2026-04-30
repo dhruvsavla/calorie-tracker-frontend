@@ -113,12 +113,12 @@ export function Analysis() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="page-header">Analysis</h1>
           <p className="text-text-muted mt-1">Trends, patterns, and insights</p>
         </div>
-        <div className="flex gap-1 p-1 glass rounded-xl">
+        <div className="flex flex-wrap gap-1 p-1 glass rounded-xl">
           {RANGES.map((r, i) => (
             <button
               key={r.label}
@@ -133,11 +133,11 @@ export function Analysis() {
 
       {/* Summary stats */}
       {isLoading ? (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {Array.from({ length: 4 }).map((_, i) => <SkeletonCard key={i} />)}
         </div>
       ) : (
-        <div className="grid grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Avg Daily Calories', value: summary?.avg_daily_calories ?? 0, suffix: ' kcal', color: 'text-secondary' },
             { label: 'Days on Goal', value: summary?.days_on_goal_pct ?? 0, suffix: '%', color: 'text-primary' },
@@ -174,7 +174,7 @@ export function Analysis() {
         </div>
       </GlassCard>
 
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Macros chart */}
         <GlassCard className="p-5">
           <h3 className="font-semibold text-text-primary mb-4">Macro Breakdown</h3>

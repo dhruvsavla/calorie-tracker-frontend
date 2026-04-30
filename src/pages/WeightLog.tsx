@@ -76,7 +76,7 @@ export function WeightLog() {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <GlassCard className="p-5 text-center">
           <p className="text-text-muted text-xs mb-2">Current</p>
           <AnimatedNumber value={current} decimals={1} suffix=" kg" className="font-heading font-bold text-2xl text-text-primary" />
@@ -102,7 +102,7 @@ export function WeightLog() {
         <h3 className="font-semibold text-text-primary mb-4 flex items-center gap-2">
           <Scale size={16} className="text-amber" /> Log Today's Weight
         </h3>
-        <form onSubmit={handleSubmit} className="flex gap-3">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <input
               type="number"
@@ -127,7 +127,7 @@ export function WeightLog() {
             disabled={isPending}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.97 }}
-            className="btn-primary px-6 flex items-center gap-2 whitespace-nowrap"
+            className="btn-primary px-6 flex items-center justify-center gap-2 whitespace-nowrap"
           >
             {isPending ? <Loader2 size={15} className="animate-spin" /> : '+ Log'}
           </motion.button>

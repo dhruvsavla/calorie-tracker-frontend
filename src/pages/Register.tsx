@@ -216,7 +216,7 @@ export function Register() {
                     </div>
                     {form1.formState.errors.password && <p className="error-text">{form1.formState.errors.password.message}</p>}
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="label">Age</label>
                       <input {...form1.register('age')} type="number" className="input-field" placeholder="25" />
@@ -299,7 +299,7 @@ export function Register() {
                 <form onSubmit={form3.handleSubmit(onStep3)} className="space-y-5">
                   <div>
                     <label className="label">Primary Goal</label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {GOAL_OPTIONS.map((opt) => {
                         const selected = form3.watch('goal') === opt.value
                         return (
@@ -316,7 +316,7 @@ export function Register() {
 
                   <div>
                     <label className="label">Goal Pace</label>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {PACE_OPTIONS.map((opt) => {
                         const selected = form3.watch('goal_pace') === opt.value
                         return (

@@ -19,7 +19,7 @@ export function Layout({ children }: Props) {
   return (
     <div className="flex min-h-screen bg-bg">
       <Navigation />
-      <main className="flex-1 ml-64 min-h-screen">
+      <main className="flex-1 md:ml-64 min-h-screen">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -28,7 +28,7 @@ export function Layout({ children }: Props) {
             exit="out"
             variants={pageVariants}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="p-8 max-w-6xl mx-auto"
+            className="p-4 pt-16 md:pt-8 md:p-8 max-w-6xl mx-auto"
           >
             {children}
           </motion.div>

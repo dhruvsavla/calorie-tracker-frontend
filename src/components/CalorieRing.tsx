@@ -46,8 +46,8 @@ export function CalorieRing({ consumed, target, burned, meals }: Props) {
 
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="relative">
-        <svg width={220} height={220} viewBox="0 0 220 220" className="drop-shadow-2xl">
+      <div className="relative w-full max-w-[220px]">
+        <svg width="100%" height="100%" viewBox="0 0 220 220" className="drop-shadow-2xl">
           {/* Track */}
           <circle
             cx={110} cy={110} r={R}

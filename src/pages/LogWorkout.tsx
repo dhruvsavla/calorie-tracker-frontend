@@ -65,7 +65,7 @@ export function LogWorkout() {
       {/* Workout type */}
       <div className="glass-card p-5">
         <p className="font-semibold text-text-primary mb-4">Workout Type</p>
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
           {WORKOUT_TYPES.map((type) => (
             <motion.button
               key={type.value}
@@ -118,7 +118,7 @@ export function LogWorkout() {
 
         <div>
           <label className="label">Intensity</label>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {INTENSITY_OPTIONS.map((opt) => (
               <motion.button
                 key={opt.value}

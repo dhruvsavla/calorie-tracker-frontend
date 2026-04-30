@@ -56,7 +56,7 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="page-header">
             Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'},{' '}
@@ -64,24 +64,24 @@ export function Dashboard() {
           </h1>
           <p className="text-text-muted mt-1">{format(new Date(), 'EEEE, MMMM d')}</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-2">
           <Link to="/log-meal">
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-primary flex items-center gap-2">
-              <Plus size={16} /> Log Meal
+            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-primary flex items-center gap-2 text-sm">
+              <Plus size={15} /> Log Meal
             </motion.button>
           </Link>
           <Link to="/log-workout">
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-secondary flex items-center gap-2">
-              <Dumbbell size={16} /> Log Workout
+            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-secondary flex items-center gap-2 text-sm">
+              <Dumbbell size={15} /> Log Workout
             </motion.button>
           </Link>
         </div>
       </div>
 
       {/* Main grid */}
-      <div className="grid grid-cols-12 gap-6">
+      <div className="grid grid-cols-12 gap-4 md:gap-6">
         {/* Calorie Ring */}
-        <GlassCard className="col-span-4 p-6 flex flex-col items-center">
+        <GlassCard className="col-span-12 lg:col-span-4 p-6 flex flex-col items-center">
           <h2 className="font-semibold text-text-primary mb-4 self-start">Today's Calories</h2>
           {mealsLoading ? (
             <div className="w-[220px] h-[220px] flex items-center justify-center">
@@ -93,9 +93,9 @@ export function Dashboard() {
         </GlassCard>
 
         {/* Right column */}
-        <div className="col-span-8 space-y-4">
+        <div className="col-span-12 lg:col-span-8 space-y-4">
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <GlassCard className="p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Flame size={16} className="text-accent" />
@@ -152,7 +152,7 @@ export function Dashboard() {
         </div>
 
         {/* Meals list */}
-        <div className="col-span-7">
+        <div className="col-span-12 lg:col-span-7">
           <GlassCard className="p-5">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-text-primary flex items-center gap-2">
@@ -181,7 +181,7 @@ export function Dashboard() {
         </div>
 
         {/* Workouts */}
-        <div className="col-span-5">
+        <div className="col-span-12 lg:col-span-5">
           <GlassCard className="p-5">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-semibold text-text-primary flex items-center gap-2">
