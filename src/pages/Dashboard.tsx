@@ -36,6 +36,7 @@ export function Dashboard() {
 
   const protein = stats?.total_protein_g ?? 0
   const carbs = stats?.total_carbs_g ?? 0
+  // const fat = stats?.total_fat_g ?? 0
   const fat = stats?.total_fat_g ?? 0
 
   const netColor = net > calTarget * 1.1 ? 'text-accent' : net < calTarget * 0.6 ? 'text-amber' : 'text-secondary'
