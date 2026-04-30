@@ -5,9 +5,10 @@ import type { MealLog, MealAnalyseResult } from '../types'
 
 export function useMeals(date?: Date) {
   const dateStr = date ? format(date, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd')
+  const tzOffset = new Date().getTimezoneOffset()
   return useQuery<MealLog[]>({
     queryKey: ['meals', dateStr],
-    queryFn: () => api.get('/api/meals', { params: { date: dateStr } }).then((r) => r.data),
+    queryFn: () => api.get('/api/meals', { params: { date: dateStr, tz_offset: tzOffset } }).then((r) => r.data),
   })
 }
 
@@ -27,7 +28,8 @@ export function useAnalyseMealImage() {
 export function useCreateMeal() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Partial<MealLog>) => api.post('/api/meals', body).then((r) => r.data),
+    mutationFn: (body: Partial<MealLog>) =>
+      api.post('/api/meals', { ...body, local_date: format(new Date(), 'yyyy-MM-dd') }).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['meals'] })
       qc.invalidateQueries({ queryKey: ['daily-stats'] })

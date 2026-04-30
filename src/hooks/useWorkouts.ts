@@ -5,9 +5,10 @@ import type { WorkoutLog, WorkoutAnalyseResult } from '../types'
 
 export function useWorkouts(date?: Date) {
   const dateStr = date ? format(date, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd')
+  const tzOffset = new Date().getTimezoneOffset()
   return useQuery<WorkoutLog[]>({
     queryKey: ['workouts', dateStr],
-    queryFn: () => api.get('/api/workouts', { params: { date: dateStr } }).then((r) => r.data),
+    queryFn: () => api.get('/api/workouts', { params: { date: dateStr, tz_offset: tzOffset } }).then((r) => r.data),
   })
 }
 
@@ -20,7 +21,8 @@ export function useAnalyseWorkout() {
 export function useCreateWorkout() {
   const qc = useQueryClient()
   return useMutation({
-    mutationFn: (body: Partial<WorkoutLog>) => api.post('/api/workouts', body).then((r) => r.data),
+    mutationFn: (body: Partial<WorkoutLog>) =>
+      api.post('/api/workouts', { ...body, local_date: format(new Date(), 'yyyy-MM-dd') }).then((r) => r.data),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['workouts'] })
       qc.invalidateQueries({ queryKey: ['daily-stats'] })
