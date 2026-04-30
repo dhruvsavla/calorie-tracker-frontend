@@ -256,16 +256,20 @@ export function Register() {
                   <div>
                     <label className="label">Activity Level</label>
                     <div className="space-y-2">
-                      {ACTIVITY_OPTIONS.map((opt) => (
-                        <label key={opt.value} className="flex items-center gap-3 p-3 glass rounded-xl cursor-pointer hover:border-primary/30 border border-transparent transition-all">
-                          <input {...form2.register('activity_level')} type="radio" value={opt.value} className="hidden" />
-                          <span className="text-xl">{opt.emoji}</span>
-                          <div className="flex-1">
-                            <p className="text-text-primary text-sm font-medium">{opt.label}</p>
-                            <p className="text-text-muted text-xs">{opt.desc}</p>
-                          </div>
-                        </label>
-                      ))}
+                      {ACTIVITY_OPTIONS.map((opt) => {
+                        const selected = form2.watch('activity_level') === opt.value
+                        return (
+                          <label key={opt.value} className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer border transition-all ${selected ? 'border-primary/60 bg-primary/10' : 'glass border-transparent hover:border-primary/30'}`}>
+                            <input {...form2.register('activity_level')} type="radio" value={opt.value} className="hidden" />
+                            <span className="text-xl">{opt.emoji}</span>
+                            <div className="flex-1">
+                              <p className="text-text-primary text-sm font-medium">{opt.label}</p>
+                              <p className="text-text-muted text-xs">{opt.desc}</p>
+                            </div>
+                            {selected && <Check size={16} className="text-primary shrink-0" />}
+                          </label>
+                        )
+                      })}
                     </div>
                     {form2.formState.errors.activity_level && <p className="error-text">Please select an activity level</p>}
                   </div>

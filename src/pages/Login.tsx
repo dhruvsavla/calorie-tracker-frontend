@@ -119,10 +119,6 @@ export function Login() {
                 Create one free
               </Link>
             </p>
-
-            <div className="mt-4 p-3 glass rounded-xl text-center">
-              <p className="text-xs text-text-muted">Demo: <span className="text-text-primary">demo@calorai.com</span> / <span className="text-text-primary">demo123</span></p>
-            </div>
           </motion.div>
         </div>
       </div>
